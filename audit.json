@@ -1,0 +1,14 @@
+{
+  "raw_rows": 541909,
+  "exact_repeats_kept": 5268,
+  "missing_customer_raw": 135080,
+  "partial_december_excluded": 25525,
+  "nonstandard_sku_excluded": 2901,
+  "nonpositive_price_excluded": 2432,
+  "invalid_sign_excluded": 0,
+  "used": 511051,
+  "missing_customer_used": 123764,
+  "clean_repeats_kept": 4978,
+  "net_pence_without_repeated_lines": 933052344,
+  "net_pence_as_recorded": 935094721
+}

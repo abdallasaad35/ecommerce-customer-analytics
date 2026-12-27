@@ -1,0 +1,9 @@
+*.zip
+*.tmp
+*.tsv
+*.pkl
+*.abf
+**/.pbi/
+Retail.*
+__pycache__/
+local_clean.csv

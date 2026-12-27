@@ -1,0 +1,28 @@
+// Sales
+Net sales = SUM(Sales[Net])/100
+Gross sales = SUM(Sales[Gross])/100
+Credits = SUM(Sales[Credit])/100
+Invoices = SUM(Sales[Orders])
+MoM growth = IF(HASONEVALUE(Sales[Period]) && SUM(Sales[Prior]) > 0, DIVIDE(SUM(Sales[Net]),SUM(Sales[Prior]))-1)
+Credit share = DIVIDE([Credits],[Gross sales])
+// Segments
+Customers = SUM(Segments[Buyers])
+Spend = SUM(Segments[Gross])/100
+Spend share = DIVIDE([Spend],CALCULATE([Spend],ALL(Segments)))
+Mean orders = DIVIDE(SUM(Segments[Orders]),[Customers])
+Days since purchase = DIVIDE(SUM(Segments[Days]),[Customers])
+Spend per buyer = DIVIDE([Spend],[Customers])
+// Cohorts
+Cohort buyers = CALCULATE(SUM(Cohorts[Base]),Cohorts[Age]="M00")
+Eligible M01 = CALCULATE(SUM(Cohorts[Base]),Cohorts[Age]="M01")
+Returned M01 = CALCULATE(SUM(Cohorts[Active]),Cohorts[Age]="M01")
+Repeat activity = DIVIDE(SUM(Cohorts[Active]),SUM(Cohorts[Base]))
+Month 1 = CALCULATE([Repeat activity],Cohorts[Age]="M01")
+Month 2 = CALCULATE([Repeat activity],Cohorts[Age]="M02")
+Month 3 = CALCULATE([Repeat activity],Cohorts[Age]="M03")
+Month 6 = CALCULATE([Repeat activity],Cohorts[Age]="M06")
+// Products
+Top ten net = SUM(Products[Net])/100
+Units sold = SUM(Products[Units])
+Product credits = SUM(Products[Credit])/100
+Credit ratio = DIVIDE(SUM(Products[Credit]),SUM(Products[Credit])+SUM(Products[Net]))

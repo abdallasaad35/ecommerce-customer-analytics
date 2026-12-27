@@ -1,0 +1,338 @@
+{
+  "name": "Retail",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Period",
+            "sourceColumn": "Period",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Gross",
+            "sourceColumn": "Gross",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Credit",
+            "sourceColumn": "Credit",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Net",
+            "sourceColumn": "Net",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Orders",
+            "sourceColumn": "Orders",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Prior",
+            "sourceColumn": "Prior",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net sales",
+            "expression": "SUM(Sales[Net])/100",
+            "formatString": "\u00a3#,0"
+          },
+          {
+            "name": "Gross sales",
+            "expression": "SUM(Sales[Gross])/100",
+            "formatString": "\u00a3#,0"
+          },
+          {
+            "name": "Credits",
+            "expression": "SUM(Sales[Credit])/100",
+            "formatString": "\u00a3#,0"
+          },
+          {
+            "name": "Invoices",
+            "expression": "SUM(Sales[Orders])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "MoM growth",
+            "expression": "IF(HASONEVALUE(Sales[Period]) && SUM(Sales[Prior]) > 0, DIVIDE(SUM(Sales[Net]),SUM(Sales[Prior]))-1)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Credit share",
+            "expression": "DIVIDE([Credits],[Gross sales])",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "Table.TransformColumnTypes(#table({\"Period\",\"Gross\",\"Credit\",\"Net\",\"Orders\",\"Prior\"},{{\"2010-12\",77786564,1760786,76025778,1550,null},{\"2011-01\",67191494,9152630,58038864,1081,76025778},{\"2011-02\",50886975,837587,50049388,1093,58038864},{\"2011-03\",69113259,1067530,68045729,1440,50049388},{\"2011-04\",51619491,3331691,48287800,1235,68045729},{\"2011-05\",74115376,894823,73220553,1668,48287800},{\"2011-06\",73875187,1376084,72499103,1525,73220553},{\"2011-07\",68928986,1140921,67788065,1452,72499103},{\"2011-08\",72549376,2292952,70256424,1339,67788065},{\"2011-09\",103046878,1704468,101342410,1818,70256424},{\"2011-10\",110666653,4399216,106267437,2005,101342410},{\"2011-11\",145774224,2501054,143273170,2751,106267437}}),{{\"Period\",type text},{\"Gross\",Int64.Type},{\"Credit\",Int64.Type},{\"Net\",Int64.Type},{\"Orders\",Int64.Type},{\"Prior\",Int64.Type}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Segments",
+        "columns": [
+          {
+            "name": "Segment",
+            "sourceColumn": "Segment",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Buyers",
+            "sourceColumn": "Buyers",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Orders",
+            "sourceColumn": "Orders",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Gross",
+            "sourceColumn": "Gross",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Days",
+            "sourceColumn": "Days",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Customers",
+            "expression": "SUM(Segments[Buyers])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Spend",
+            "expression": "SUM(Segments[Gross])/100",
+            "formatString": "\u00a3#,0"
+          },
+          {
+            "name": "Spend share",
+            "expression": "DIVIDE([Spend],CALCULATE([Spend],ALL(Segments)))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Mean orders",
+            "expression": "DIVIDE(SUM(Segments[Orders]),[Customers])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Days since purchase",
+            "expression": "DIVIDE(SUM(Segments[Days]),[Customers])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Spend per buyer",
+            "expression": "DIVIDE([Spend],[Customers])",
+            "formatString": "\u00a3#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Segments",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "Table.TransformColumnTypes(#table({\"Segment\",\"Buyers\",\"Orders\",\"Gross\",\"Days\"},{{\"At risk\",589,1784,63359029,102454},{\"Champions\",1013,10798,584816898,18489},{\"Older single\",1029,1029,45089002,215845},{\"Other repeat\",1140,3493,112030819,40770},{\"Recent single\",522,522,19487874,15944}}),{{\"Segment\",type text},{\"Buyers\",Int64.Type},{\"Orders\",Int64.Type},{\"Gross\",Int64.Type},{\"Days\",Int64.Type}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Cohorts",
+        "columns": [
+          {
+            "name": "FirstMonth",
+            "sourceColumn": "FirstMonth",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Age",
+            "sourceColumn": "Age",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Active",
+            "sourceColumn": "Active",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Base",
+            "sourceColumn": "Base",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Cohort buyers",
+            "expression": "CALCULATE(SUM(Cohorts[Base]),Cohorts[Age]=\"M00\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Eligible M01",
+            "expression": "CALCULATE(SUM(Cohorts[Base]),Cohorts[Age]=\"M01\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Returned M01",
+            "expression": "CALCULATE(SUM(Cohorts[Active]),Cohorts[Age]=\"M01\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Repeat activity",
+            "expression": "DIVIDE(SUM(Cohorts[Active]),SUM(Cohorts[Base]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Month 1",
+            "expression": "CALCULATE([Repeat activity],Cohorts[Age]=\"M01\")",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Month 2",
+            "expression": "CALCULATE([Repeat activity],Cohorts[Age]=\"M02\")",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Month 3",
+            "expression": "CALCULATE([Repeat activity],Cohorts[Age]=\"M03\")",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Month 6",
+            "expression": "CALCULATE([Repeat activity],Cohorts[Age]=\"M06\")",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cohorts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "Table.TransformColumnTypes(#table({\"FirstMonth\",\"Age\",\"Active\",\"Base\"},{{\"2010-12\",\"M00\",884,884},{\"2010-12\",\"M01\",323,884},{\"2010-12\",\"M02\",286,884},{\"2010-12\",\"M03\",339,884},{\"2010-12\",\"M04\",320,884},{\"2010-12\",\"M05\",352,884},{\"2010-12\",\"M06\",320,884},{\"2010-12\",\"M07\",308,884},{\"2010-12\",\"M08\",312,884},{\"2010-12\",\"M09\",349,884},{\"2010-12\",\"M10\",330,884},{\"2010-12\",\"M11\",444,884},{\"2011-01\",\"M00\",416,416},{\"2011-01\",\"M01\",91,416},{\"2011-01\",\"M02\",111,416},{\"2011-01\",\"M03\",95,416},{\"2011-01\",\"M04\",132,416},{\"2011-01\",\"M05\",120,416},{\"2011-01\",\"M06\",103,416},{\"2011-01\",\"M07\",100,416},{\"2011-01\",\"M08\",123,416},{\"2011-01\",\"M09\",136,416},{\"2011-01\",\"M10\",152,416},{\"2011-02\",\"M00\",380,380},{\"2011-02\",\"M01\",71,380},{\"2011-02\",\"M02\",71,380},{\"2011-02\",\"M03\",109,380},{\"2011-02\",\"M04\",103,380},{\"2011-02\",\"M05\",93,380},{\"2011-02\",\"M06\",97,380},{\"2011-02\",\"M07\",104,380},{\"2011-02\",\"M08\",94,380},{\"2011-02\",\"M09\",116,380},{\"2011-03\",\"M00\",452,452},{\"2011-03\",\"M01\",67,452},{\"2011-03\",\"M02\",114,452},{\"2011-03\",\"M03\",90,452},{\"2011-03\",\"M04\",101,452},{\"2011-03\",\"M05\",76,452},{\"2011-03\",\"M06\",121,452},{\"2011-03\",\"M07\",104,452},{\"2011-03\",\"M08\",126,452},{\"2011-04\",\"M00\",300,300},{\"2011-04\",\"M01\",63,300},{\"2011-04\",\"M02\",61,300},{\"2011-04\",\"M03\",63,300},{\"2011-04\",\"M04\",59,300},{\"2011-04\",\"M05\",68,300},{\"2011-04\",\"M06\",65,300},{\"2011-04\",\"M07\",78,300},{\"2011-05\",\"M00\",284,284},{\"2011-05\",\"M01\",54,284},{\"2011-05\",\"M02\",49,284},{\"2011-05\",\"M03\",49,284},{\"2011-05\",\"M04\",59,284},{\"2011-05\",\"M05\",66,284},{\"2011-05\",\"M06\",75,284},{\"2011-06\",\"M00\",242,242},{\"2011-06\",\"M01\",42,242},{\"2011-06\",\"M02\",38,242},{\"2011-06\",\"M03\",64,242},{\"2011-06\",\"M04\",56,242},{\"2011-06\",\"M05\",80,242},{\"2011-07\",\"M00\",187,187},{\"2011-07\",\"M01\",33,187},{\"2011-07\",\"M02\",38,187},{\"2011-07\",\"M03\",42,187},{\"2011-07\",\"M04\",51,187},{\"2011-08\",\"M00\",169,169},{\"2011-08\",\"M01\",34,169},{\"2011-08\",\"M02\",41,169},{\"2011-08\",\"M03\",41,169},{\"2011-09\",\"M00\",299,299},{\"2011-09\",\"M01\",70,299},{\"2011-09\",\"M02\",90,299},{\"2011-10\",\"M00\",357,357},{\"2011-10\",\"M01\",84,357},{\"2011-11\",\"M00\",323,323}}),{{\"FirstMonth\",type text},{\"Age\",type text},{\"Active\",Int64.Type},{\"Base\",Int64.Type}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Products",
+        "columns": [
+          {
+            "name": "SKU",
+            "sourceColumn": "SKU",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "Net",
+            "sourceColumn": "Net",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Units",
+            "sourceColumn": "Units",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Credit",
+            "sourceColumn": "Credit",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Product",
+            "sourceColumn": "Product",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Top ten net",
+            "expression": "SUM(Products[Net])/100",
+            "formatString": "\u00a3#,0"
+          },
+          {
+            "name": "Units sold",
+            "expression": "SUM(Products[Units])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Product credits",
+            "expression": "SUM(Products[Credit])/100",
+            "formatString": "\u00a3#,0"
+          },
+          {
+            "name": "Credit ratio",
+            "expression": "DIVIDE(SUM(Products[Credit]),SUM(Products[Credit])+SUM(Products[Net]))",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Products",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "Table.TransformColumnTypes(#table({\"SKU\",\"Net\",\"Units\",\"Credit\",\"Product\"},{{\"22423\",15885927,13429,961860,\"Regency Cakestand 3 Tier\"},{\"85123A\",9746440,37113,662135,\"White Hanging Heart T-Light Holder\"},{\"47566\",9738450,18159,120135,\"Party Bunting\"},{\"85099B\",9016033,47369,195282,\"Jumbo Bag Red Retrospot\"},{\"23084\",5713858,26477,18339,\"Rabbit Night Light\"},{\"22086\",5692123,17266,116035,\"Paper Chain Kit 50'S Christmas\"},{\"84879\",5679699,35131,13520,\"Assorted Colour Bird Ornament\"},{\"79321\",5113407,9844,34395,\"Chilli Lights\"},{\"22502\",5104137,1940,38525,\"Picnic Basket Wicker Small\"},{\"22197\",4557761,50704,35261,\"Popcorn Holder\"}}),{{\"SKU\",type text},{\"Net\",Int64.Type},{\"Units\",Int64.Type},{\"Credit\",Int64.Type},{\"Product\",type text}},\"en-US\")"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
