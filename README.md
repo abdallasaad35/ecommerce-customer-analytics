@@ -6,6 +6,34 @@
 
 ![Sales trend, RFM concentration and next-month repurchase](Overview.png)
 
+## Power BI gallery
+
+Select a page to see the full Power BI Desktop export. Open the project for interactive filters and scrollable tables.
+
+### 01 · Monthly sales
+
+Net merchandise sales reached £9.35 million across 12 complete months. The monthly breakdown separates credits from gross sales.
+
+[![Monthly sales in Power BI](reports/page-1.png)](reports/page-1.png)
+
+### 02 · Customer value
+
+The 1,013 Champions accounted for 70.9% of identified gross spend. This segment uses spend as an input, so the comparison is descriptive.
+
+[![Customer value in Power BI](reports/page-2.png)](reports/page-2.png)
+
+### 03 · Repeat purchases
+
+Of 3,970 buyers with a full follow-up month, 932 purchased again. November buyers are excluded from the denominator.
+
+[![Repeat purchases in Power BI](reports/page-3.png)](reports/page-3.png)
+
+### 04 · Product mix
+
+The top ten products generated £762,478 in net sales. The credit rate chart highlights products worth reviewing alongside sales volume.
+
+[![Product mix in Power BI](reports/page-4.png)](reports/page-4.png)
+
 ## Decisions to test
 
 | Finding | Proposed action | How to evaluate it |
